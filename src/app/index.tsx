@@ -9,6 +9,8 @@ import {
   View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../firebase.config';
 
 import AuthFooterLink from '@/components/AuthFooterLink';
 import AuthHeading from '@/components/AuthHeading';
@@ -17,19 +19,25 @@ import PrimaryButton from '@/components/PrimaryButton';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [message, setMessage] = useState('');
 
-  function handleSignIn() {
-    if (!username.trim() || !password) {
-      setMessage('Enter your username and password to continue.');
+  const handleSignIn = async () => {
+    if (!email.trim() || !password) {
+      setMessage('Enter your email and password.');
       return;
     }
 
-    router.push('./home');
-  }
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+      setMessage('');
+      router.replace('/home');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Unable to sign in.');
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-[#E6F2DD]">
@@ -48,18 +56,20 @@ export default function HomeScreen() {
 
             <View className="gap-5">
               <FormField
-                label="Username"
+                label="Email"
                 autoCapitalize="none"
+                autoComplete="email"
                 autoCorrect={false}
+                keyboardType="email-address"
                 onChangeText={(value) => {
-                  setUsername(value);
+                  setEmail(value);
                   setMessage('');
                 }}
                 onSubmitEditing={handleSignIn}
-                placeholder="Your username"
+                placeholder="you@example.com"
                 returnKeyType="next"
-                textContentType="username"
-                value={username}
+                textContentType="emailAddress"
+                value={email}
               />
 
               <FormField
