@@ -21,6 +21,10 @@ In the output, you'll find options to open the app in a:
 
 You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://expo.dev).
 
+## LOGIN CREDENTIALS
+email: freysia.chandra@gmail.com
+password: password
+
 ## Jawaban UTS
 React Native bekerja dengan menggunakan dua thread utama, yaitu JavaScript dan Native/Main. Thread JavaScript adalah tempat code javascript dan logika react itu sendiri dieksekusi, sedangkan thread native/main adalah tempat UI nya di-render dan interaksi oleh dan dengan pengguna diatur oleh operating system. Kedua thread tadi berkomunikasi secara asinkron melalui jembatan yang disebut "The Bridge". React Native unggul dalam performa cross-platform, karena satu basis kode bisa dijalankan ke banyak platform dan membeirkan hasil yang responsif. Kelebihan menggunakan React Native adalah sebagai berikut:
 1. Single Codebase: Hanya perlu menulis satu basis kode JavaScript/TypeScript untuk menargetkan Android dan iOS sekaligus, sehingga hemat biaya dan waktu.
